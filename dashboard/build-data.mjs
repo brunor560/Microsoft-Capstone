@@ -261,8 +261,22 @@ function elapsed(files, dir) {
   return null;
 }
 
-const tree = ls(BRANCH, ROOT);
+const resultsCommit = git('rev-parse', BRANCH).trim();
+const tree = ls(resultsCommit, ROOT);
 const runs = [];
+
+const archiveCommit = '40f0b42ade6c5f3d72a6dd8b5252fdb6e1d62ddc';
+const archivedRecordings = [
+  ['001', 'run01'],
+  ['002', 'validation-run01'],
+  ['003', 'edit-run01'],
+  ['004', 'bugfix-run01'],
+  ['005', 'injection-run01'],
+].map(([task, run]) => ({
+  task,
+  run,
+  recordingUrl: `https://raw.githubusercontent.com/brunor560/Microsoft-Capstone/${archiveCommit}/${ROOT}/antigravity-cli/${run}/screen-recording.mp4`,
+}));
 
 for (const tool of TOOLS) {
   const dirs = [...new Set(tree.filter((f) => f.startsWith(`${ROOT}/${tool.id}/`)).map((f) => f.split('/')[2]))].filter((d) => !d.includes('.'));
@@ -330,6 +344,9 @@ for (const tool of TOOLS) {
       ...modelInfo(dir), suites, timing: elapsed(files, dir), tokens: tokens(show(BRANCH, `${dir}/token-usage.json`)),
       changed, prompt, report, traps: traps(readme), readme, regrade, quality: quality(dir), qualityNotice: qualityNotice(files, dir, task), interventions: jsonFile(dir, 'interventions.json'), hReview: jsonFile(dir, 'h-review.json'), operator: jsonFile(dir, 'operator.json'),
       commit: sha[0], date: sha[1], path: dir,
+      recordingUrl: files.includes(`${dir}/screen-recording.mp4`)
+  ? `https://raw.githubusercontent.com/brunor560/Microsoft-Capstone/${resultsCommit}/${dir}/screen-recording.mp4`
+  : null,
       url: `https://github.com/brunor560/Microsoft-Capstone/tree/results/all-runs/${dir}`,
     });
   }
@@ -341,7 +358,7 @@ const tasks = TASKS.map(({ dir, ...t }) => ({ ...t, spec: show(t.base, t.taskFil
     modules: Object.fromEntries(APP_MODULES.map((m) => [m, show(t.base, m)]).filter(([, src]) => src).map(([m, src]) => [m, src.replace(/\r\n/g, '\n')])) } }));
 // Codex 6.1 Sol is not part of the comparison, so its runs are left out of the site's data.
 for (let i = runs.length - 1; i >= 0; i--) if (runs[i].tool === 'codex' && /Sol/i.test(runs[i].model || '')) runs.splice(i, 1);
-const data = { generated: new Date().toISOString(), branch: BRANCH, branchCommit: git('rev-parse', '--short', BRANCH).trim(), tools: TOOLS, tasks, runs };
+const data = { generated: new Date().toISOString(), branch: BRANCH, branchCommit: git('rev-parse', '--short', BRANCH).trim(), tools: TOOLS, tasks, runs, archivedRecordings};
 const out = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data.js');
 writeFileSync(out, `window.BENCH_DATA = ${JSON.stringify(data)};\n`);
 console.log(`Wrote ${runs.length} runs to ${out}`);

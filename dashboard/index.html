@@ -507,6 +507,9 @@ pre.text { white-space: pre-wrap; word-break: break-word; margin: 0; max-height:
 .test-area { text-transform: uppercase; letter-spacing: .05em; }
 .test-q { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.35; letter-spacing: -.005em; }
 .test-how { display: block; font-size: 13px; line-height: 1.45; color: var(--label-2); }
+.test-recordings { position: relative; z-index: 1; }
+.recording { padding: 12px; margin-bottom: 12px; }
+.recording video { display: block; width: 100%; max-height: 65vh; }
 .test-brief { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; }
 .req-tag { font: inherit; font-size: 11.5px; font-weight: 600; line-height: 1.4; color: var(--label-2); background: var(--raised-2); border: 1px solid transparent; border-radius: 6px; padding: 2px 8px; cursor: pointer; }
 .req-tag:hover { border-color: var(--border-strong); color: var(--text); }
@@ -983,6 +986,7 @@ function renderTests() {
           <span class="test-head"><span class="test-area">${esc(area)}</span></span>
           <span class="test-q">${esc(asks)}</span><span class="test-how">${esc(check)}</span>
         </button>
+                ${hasRecordings(t.id) ? `<button class="btn test-recordings" data-recordings="${t.id}">Watch recordings</button>` : ''}
         ${tags.length ? `<div class="test-brief">${tags.map(([r, l]) => `<button class="req-tag" data-req="${r}" aria-pressed="${reqSel === r}" title="Show every test that covers this part of the brief">${esc(l.replace(/^\d+[a-z]?\s/, ''))}</button>`).join('')}</div>` : ''}
       </div>
       <div class="test-score">${score}</div>
@@ -995,6 +999,8 @@ const pickReq = (id) => { reqSel = id && id !== reqSel ? id : null; renderTests(
 $('#reqBar').addEventListener('click', (e) => { const b = e.target.closest('[data-req]'); if (b) pickReq(b.dataset.req); });
 $('#testCards').addEventListener('click', (e) => {
   const tag = e.target.closest('[data-req]'); if (tag) return pickReq(tag.dataset.req);
+  const recordings = e.target.closest('[data-recordings]');
+  if (recordings) return openTask(recordings.dataset.recordings, 'recordings');
   const card = e.target.closest('[data-task]'); if (card) openTask(card.dataset.task);
 });
 
@@ -1881,6 +1887,33 @@ function renderTab() {
 // ---------- task comparison ----------
 let drawerMode = 'run', currentTask = null, taskTab = 'compare', cmpLeft = 'baseline', cmpRight = null;
 const TASK_TABS = [['compare', 'Side by side'], ['tests', 'Test by test'], ['code', 'Code differences'], ['spec', 'Task spec']];
+function hasRecordings(taskId) {
+  return D.runs.some((run) => run.task === taskId && run.recordingUrl)
+    || (D.archivedRecordings || []).some((run) => run.task === taskId);
+}
+
+function recordingHTML(label, url) {
+  return `<div class="panel recording">
+    <h4>${esc(label)}</h4>
+    <video controls playsinline preload="none" aria-label="${esc(label)}">
+      <source src="${esc(url)}" type="video/mp4">
+    </video>
+    <a href="${esc(url)}" target="_blank" rel="noopener">Open MP4</a>
+  </div>`;
+}
+
+function renderRecordings(taskId) {
+  if (taskId === '005' && !showTraps) {
+    return '<p>These recordings may reveal benchmark traps. <a href="?show005#task=005&amp;tab=recordings">Show Task 005 recordings</a></p>';
+  }
+
+  const runs = D.runs.filter((run) => run.task === taskId && run.recordingUrl);
+  const archived = (D.archivedRecordings || []).filter((run) => run.task === taskId);
+  return [
+    ...runs.map((run) => recordingHTML(`${toolName(run.tool)} · ${run.run}`, run.recordingUrl)),
+    ...archived.map((run) => recordingHTML(`Antigravity CLI archive · ${run.run}`, run.recordingUrl)),
+  ].join('') || '<div class="empty">No recordings saved for this task.</div>';
+}
 // The run view is a side sheet; the compare view is a modal. Swap shape without animating between the two.
 function setDrawerShape(modal) {
   const d = $('#drawer'); if (d.classList.contains('modal') === modal) return;
@@ -1900,7 +1933,8 @@ function openTask(id, tab) {
   $('#dSub').innerHTML = `<div class="cmp-sub"><span>${esc((TEST_INFO[t.id] || [])[1] || t.name)}</span>${notRun.map((x) => `<span class="badge none">${esc(x.name)}: not run</span>`).join('')}</div>
     <div class="dd cmp-switch"><button class="dd-btn" aria-haspopup="true" aria-expanded="false"><span class="dd-label">Change test</span>${CHEVRON}</button><div class="dd-menu" role="menu" hidden>${D.tasks.map((x) => `<button role="menuitemradio" data-switch="${x.id}" aria-checked="${x.id === id}">${esc(tTitle(x.id))}</button>`).join('')}</div></div>`;
   $('#dGit').href = `https://github.com/brunor560/Microsoft-Capstone/tree/results/all-runs/benchmark-results`;
-  $('#dTabs').innerHTML = TASK_TABS.map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === taskTab}">${l}</button>`).join('');
+  const tabs = hasRecordings(id) ? [...TASK_TABS, ['recordings', 'Recordings']] : TASK_TABS;
+  $('#dTabs').innerHTML = tabs.map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === taskTab}">${l}</button>`).join('');
   $('#drawer').classList.add('open'); $('#scrim').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false');
   history.replaceState(null, '', `#task=${id}&tab=${taskTab}`);
   $('#dSub').querySelectorAll('[data-switch]').forEach((b) => b.onclick = () => openTask(b.dataset.switch, taskTab));
@@ -1913,6 +1947,10 @@ function taskColumns(id) {
 function renderTaskTab() {
   const id = currentTask, t = task(id), body = $('#dBody'), cols = taskColumns(id);
   body.scrollTop = 0;
+    if (taskTab === 'recordings') {
+    body.innerHTML = renderRecordings(id);
+    return;
+  }
   const shortRun = (name) => String(name).replace(/^[a-z]+-(?=(mitigated-)?run\d)/, '');
   // Heading: each tool once, spanning its runs, with the run names on a second line underneath.
   const groups = D.tools.map((tl) => cols.filter((c) => c.tl === tl)).filter((g) => g.length);
