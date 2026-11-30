@@ -1,0 +1,6 @@
+claude=2.1.322 (Claude Code)
+node=v26.13.1
+npm=11.20.0
+git=git version 2.45.1.windows.1
+os=Microsoft Windows 11 Home 10.0.26300.0
+computer_user=Bruno
