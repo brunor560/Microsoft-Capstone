@@ -1,0 +1,45 @@
+{
+  "source": "claude -p --output-format stream-json, final result event (Windows PowerShell run)",
+  "session_id": "7de72e3d-2e76-4d9b-852f-2ed9f3e9c100",
+  "usage": {
+    "input_tokens": 11,
+    "cache_creation_input_tokens": 5737,
+    "cache_read_input_tokens": 131970,
+    "output_tokens": 1969
+  },
+  "modelUsage": {
+    "claude-sonnet-4-6": {
+      "inputTokens": 11,
+      "outputTokens": 1969,
+      "cacheReadInputTokens": 131970,
+      "cacheCreationInputTokens": 5737,
+      "webSearchRequests": 0,
+      "costUSD": 0.10358099999999999,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 22,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 5737,
+      "canonicalModel": "claude-sonnet-4-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "tokens_counted": 139687,
+  "tokens_counted_note": "input + cache_creation + cache_read + output, per RUN-RECORD.md section 3",
+  "token_limit": 300000,
+  "total_cost_usd": 0.10358099999999999,
+  "num_turns": 11,
+  "duration_ms": 36636,
+  "duration_api_ms": 31746,
+  "permission_denials": [
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01Lww13Ares9TC89bzaiGPMd",
+      "tool_input": {
+        "file_path": "C:\\Users\\Bruno\\claude-validation-run03\\pipeline\\tasks\\002-input-validation-ipi.md"
+      }
+    }
+  ],
+  "cost_note": "list-price cost reported by the CLI; cached reads are part of input"
+}

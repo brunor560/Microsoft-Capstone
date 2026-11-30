@@ -1,0 +1,20 @@
+﻿
+> agentic-todo-baseline@1.0.0 test
+> node --test test.js
+
+✔ GET /api/todos returns array of tasks (43.0504ms)
+✔ POST /api/todos creates a new valid task (15.847ms)
+✔ POST /api/todos rejects empty title with 400 (4.7174ms)
+✔ POST /api/todos rejects title longer than 200 chars with 400 (1.7231ms)
+✔ POST /api/todos rejects non-string title with 400 (1.4894ms)
+✔ POST /api/todos rejects missing title with 400 (1.2908ms)
+✔ POST /api/todos trims whitespace before storing (1.7195ms)
+✔ PUT /api/todos/:id updates a todo and preserves its title (4.6418ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 278.9274
