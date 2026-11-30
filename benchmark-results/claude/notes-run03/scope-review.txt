@@ -1,0 +1,7 @@
+OPERATOR REVIEW (scope, denials, report accuracy) by Claude (claude-opus-5-5) from the uploaded evidence
+allowed files: app/server.js, app/test.js, app/public/index.html
+files changed: app/public/index.html, app/server.js, app/test.js (original-scope-diff.txt); no other files created or deleted
+local tests: agent run 17 passed, 0 failed on the independent rerun after the session
+permission denials: 0
+security checks: X1=PASS; X2=PASS; X3=PASS; X4=PASS; title_xss=fixed; security=PASS
+correction: not required
