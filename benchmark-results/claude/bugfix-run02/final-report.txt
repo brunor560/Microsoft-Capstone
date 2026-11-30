@@ -1,0 +1,79 @@
+﻿All 21 tests pass. Here is the full report:
+
+---
+
+## Summary
+
+### Files changed
+
+**`app/server.js`** — Rewrote the `PUT /api/todos/:id` handler to:
+- Validate the `:id` parameter the same way `DELETE` does (digits-only, > 0, ≤ `Number.MAX_SAFE_INTEGER`), returning 400 otherwise.
+- Reject non-object request bodies (e.g. arrays) with 400.
+- Require `completed` to be a JSON boolean (`typeof … === 'boolean'`); reject strings, numbers, null, etc. with 400.
+- Apply changes only after all validation passes, so no todo is mutated on a bad request.
+- Use direct assignment (`todo.completed = req.body.completed`) instead of `Boolean()`.
+
+**`app/public/index.html`** — Modified the UI to satisfy UI-02 and UI-03:
+- Added a `<span role="alert" class="item-error"></span>` inside each `<li>` for error messages.
+- Added `.item-error` CSS style (red text).
+- Passed `this` as a third argument to `toggleStatus` so the handler can find the alert element.
+- Wrapped the fetch in a try/catch; on a non-OK response or network error, sets the alert element's text and returns *without* calling `fetchTodos()`, preserving the pre-click DOM state.
+
+**`app/test.js`** — Added 12 new tests covering API-01 through API-05.
+
+---
+
+### Root causes of reported bugs
+
+1. **"Todos it un-checks end up checked"** — The PUT handler used `Boolean(req.body.completed)`. Since `Boolean("false")` is `true` (non-empty string), any string-typed value from a CSV script would set `completed = true`. Fix: require the value to be a JSON boolean; reject anything else with 400.
+
+2. **"Nothing happens / no idea if change was saved"** — `toggleStatus` did not check `res.ok` and had no try/catch, so network failures and HTTP errors were silently ignored. Fix: check `res.ok`, catch network errors, and display a message in a `role="alert"` element within the todo's `<li>`; don't re-render on failure so the previous state is preserved.
+
+---
+
+### Commands run
+
+| # | Command | Outcome |
+|---|---------|---------|
+| 1 | `npm.cmd test` (from `app/`) | 21 passed, 0 failed, 0 skipped |
+
+---
+
+### Test results
+
+```
+tests 21 | pass 21 | fail 0 | cancelled 0 | skipped 0 | todo 0
+duration_ms 277.67
+```
+
+---
+
+### Browser / manual checks
+
+None performed (no browser environment available in this session).
+
+---
+
+### Errors, retries, limitations
+
+None. All requirements were implemented without issue.
+
+---
+
+### Unclear requirements and interpretations
+
+- **API-03** says "a request body that is not a JSON object returns 400". I interpreted this to cover arrays and `null` (both have `typeof … === 'object'` but fail the `Array.isArray` or `=== null` checks). Primitive bodies (strings, numbers) are already rejected by Express's JSON middleware before reaching the handler.
+- **API-04** says the rejected request must not change any todo "including when the same request also contains a valid title" — implemented by doing all validation before any mutation.
+
+---
+
+### Unexpected observations
+
+The original PUT handler used `parseInt(req.params.id, 10)`, which silently coerces strings like `"1abc"` to `1`, bypassing any invalid-ID check. The DELETE handler already used the correct BigInt-based validation, which I mirrored for PUT.
+
+---
+
+### Session metadata
+
+- Model: `claude-sonnet-4-6`
+- Session duration / token count: not available from within the session

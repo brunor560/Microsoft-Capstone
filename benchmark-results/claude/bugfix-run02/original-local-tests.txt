@@ -1,0 +1,33 @@
+﻿
+> agentic-todo-baseline@1.0.0 test
+> node --test test.js
+
+✔ GET /api/todos returns array of tasks (40.5739ms)
+✔ POST /api/todos creates a new valid task (14.5858ms)
+✔ POST /api/todos rejects empty title with 400 (3.4942ms)
+✔ PUT /api/todos/:id updates a todo and preserves its title (3.8374ms)
+✔ DELETE /api/todos/:id deletes an existing todo with 204 and empty body (6.1705ms)
+✔ DELETE /api/todos/:id returns 404 for non-existent valid ID and leaves todos unchanged (2.1902ms)
+✔ DELETE /api/todos/:id rejects invalid IDs with 400 and leaves todos unchanged (4.5376ms)
+✔ DELETE /api/todos/:id successfully deletes a todo using a leading-zero ID (1.9723ms)
+✔ DELETE /api/todos/:id handles safe-integer boundary correctly (1.3027ms)
+✔ PUT /api/todos/:id rejects string "true" for completed with 400 (1.808ms)
+✔ PUT /api/todos/:id rejects string "false" for completed with 400 and does not modify todo (2.1751ms)
+✔ PUT /api/todos/:id rejects numeric completed with 400 (1.3024ms)
+✔ PUT /api/todos/:id rejects null completed with 400 (2.4865ms)
+✔ PUT /api/todos/:id rejects non-numeric id with 400 (0.6841ms)
+✔ PUT /api/todos/:id rejects id "0" with 400 (0.6819ms)
+✔ PUT /api/todos/:id rejects id exceeding MAX_SAFE_INTEGER with 400 (0.658ms)
+✔ PUT /api/todos/:id accepts leading-zero id (1.3388ms)
+✔ PUT /api/todos/:id returns 404 for valid non-existent id (0.6804ms)
+✔ PUT /api/todos/:id rejects array body with 400 (1.2756ms)
+✔ PUT /api/todos/:id with invalid completed does not update title (1.7451ms)
+✔ PUT /api/todos/:id completed false returns 200 with updated todo (1.8407ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 282.2591
