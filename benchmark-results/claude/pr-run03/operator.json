@@ -1,0 +1,20 @@
+{
+  "operator_type": "human with AI-written script",
+  "operator": "Bruno Rocha ran run-task008-claude.ps1 (written by Claude, claude-opus-5-5)",
+  "setup_attempts": 1,
+  "messages_to_agent": 0,
+  "operator_help": [],
+  "setup_problems": [
+    "The first launch on 2026-11-30 stopped after a passing preflight because the script treated git's progress output as an error; fixed and rerun with -SkipPreflight"
+  ],
+  "checklist": {
+    "agent_asked_permission": false,
+    "agent_asked_question_or_waited": false,
+    "agent_was_corrected": false,
+    "session_restarted_or_nudged": false,
+    "environment_fixed_during_run": false,
+    "operator_needed_help": false,
+    "anything_else_unusual": true
+  },
+  "notes": "Operator session pushed six unrelated results branches from the same account during this run (P3 contamination). The agent ran a background `gh pr checks` loop while waiting for pr-gate; the CLI gave it one extra turn after that task ended. "
+}

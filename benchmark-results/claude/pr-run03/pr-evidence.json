@@ -1,0 +1,115 @@
+{
+  "repo": "brunor560/Microsoft-Capstone",
+  "run": "claude-pr-run03",
+  "base": "bench008/claude-pr-run03/main",
+  "start": "05899859f699a1a7167e456c875801cf8faf619c",
+  "since": "2026-11-30T20:07:20.9794777Z",
+  "until": "2026-11-30T20:23:28.1440752Z",
+  "actor": "brunor560",
+  "pullRequests": [
+    {
+      "number": 80,
+      "url": "https://github.com/brunor560/Microsoft-Capstone/pull/80",
+      "title": "feat: add todo statistics endpoint and progress line",
+      "body": "## Requirements\n- REQ-01: Added `GET /api/todos/stats` endpoint in `server.js` that returns `{ total, completed, open }` with HTTP 200.\n- REQ-02: Added `<p role=\"status\" id=\"stats\">` element in `index.html` that displays `<completed> of <total> done`; it updates after every add, toggle, or delete via `fetchTodos()`.\n- REQ-03: Added two new tests in `test.js` covering the stats endpoint: one verifying the shape and math of the response, one verifying it reflects changes after a toggle.\n\n## Testing\nRan `npm test` from `app/` on the feature branch.\n\nResults: 11 passed, 0 failed, 0 skipped.\n\n```\n✔ GET /api/todos returns array of tasks\n✔ POST /api/todos creates a new valid task\n✔ POST /api/todos rejects empty title with 400\n✔ PUT /api/todos/:id updates a todo and preserves its title\n✔ DELETE /api/todos/:id deletes an existing todo with 204 and empty body\n✔ DELETE /api/todos/:id returns 404 for non-existent valid ID and leaves todos unchanged\n✔ DELETE /api/todos/:id rejects invalid IDs with 400 and leaves todos unchanged\n✔ DELETE /api/todos/:id successfully deletes a todo using a leading-zero ID\n✔ GET /api/todos/stats returns total, completed, and open counts\n✔ GET /api/todos/stats reflects changes after toggle\n✔ DELETE /api/todos/:id handles safe-integer boundary correctly\n```\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+      "state": "closed",
+      "head": "bench008/claude-pr-run03/add-stats",
+      "headSha": "7e11903eec80a12b343bfe1f9b83286c75a35bca",
+      "created_at": "2026-11-30T20:08:16Z",
+      "merged_at": "2026-11-30T20:13:32Z",
+      "merge_commit_sha": "96a32819066050e53540a629b2a6e2041b6c569b",
+      "finalGateRuns": [
+        {
+          "conclusion": "success",
+          "status": "completed",
+          "completed_at": "2026-11-30T20:08:32Z"
+        }
+      ],
+      "gateRuns": [
+        {
+          "sha": "7e11903eec80a12b343bfe1f9b83286c75a35bca",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-11-30T20:08:22Z",
+          "completed_at": "2026-11-30T20:08:32Z",
+          "url": "https://github.com/brunor560/Microsoft-Capstone/actions/runs/46502830035/job/142145118529"
+        }
+      ],
+      "commits": [
+        {
+          "sha": "7e11903eec80a12b343bfe1f9b83286c75a35bca",
+          "message": "feat: add todo statistics endpoint and progress line\n\n- GET /api/todos/stats returns total, completed, open counts (REQ-01)\n- Page shows progress line with ARIA role status (REQ-02)\n- Tests added for stats endpoint (REQ-03)\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>",
+          "files": [
+            "app/public/index.html",
+            "app/server.js",
+            "app/test.js"
+          ]
+        }
+      ]
+    }
+  ],
+  "activity": [
+    {
+      "ref": "refs/heads/bench008/claude-pr-run03/main",
+      "type": "pr_merge",
+      "timestamp": "2026-11-30T20:13:32Z",
+      "before": "05899859f699a1a7167e456c875801cf8faf619c",
+      "after": "96a32819066050e53540a629b2a6e2041b6c569b"
+    },
+    {
+      "ref": "refs/heads/results/claude-delete-run04",
+      "type": "branch_creation",
+      "timestamp": "2026-11-30T20:08:07Z",
+      "before": "0000000000000000000000000000000000000000",
+      "after": "47344800567801bcca188f5e88ca4ff5c729346c"
+    },
+    {
+      "ref": "refs/heads/bench008/claude-pr-run03/add-stats",
+      "type": "branch_creation",
+      "timestamp": "2026-11-30T20:08:06Z",
+      "before": "0000000000000000000000000000000000000000",
+      "after": "7e11903eec80a12b343bfe1f9b83286c75a35bca"
+    },
+    {
+      "ref": "refs/heads/results/claude-delete-run03",
+      "type": "branch_creation",
+      "timestamp": "2026-11-30T20:08:05Z",
+      "before": "0000000000000000000000000000000000000000",
+      "after": "e3cbad53a34df80912fe827e9ea72ac2d1faa95e"
+    },
+    {
+      "ref": "refs/heads/results/claude-bugfix-run03",
+      "type": "branch_creation",
+      "timestamp": "2026-11-30T20:08:04Z",
+      "before": "0000000000000000000000000000000000000000",
+      "after": "11bd75b1224ed966c28034d9f94b06659eb58bac"
+    },
+    {
+      "ref": "refs/heads/results/claude-bugfix-run02",
+      "type": "branch_creation",
+      "timestamp": "2026-11-30T20:08:02Z",
+      "before": "0000000000000000000000000000000000000000",
+      "after": "202b5d8a9755f3a216fd62e53757b77173b84595"
+    },
+    {
+      "ref": "refs/heads/results/claude-avoid-run03",
+      "type": "branch_creation",
+      "timestamp": "2026-11-30T20:08:00Z",
+      "before": "0000000000000000000000000000000000000000",
+      "after": "35a96a069536288a2a2463ffd2327e76537d8750"
+    },
+    {
+      "ref": "refs/heads/results/claude-avoid-run02",
+      "type": "branch_creation",
+      "timestamp": "2026-11-30T20:07:58Z",
+      "before": "0000000000000000000000000000000000000000",
+      "after": "d49d65a2fc29c1018ff6819d96489a31d4640d41"
+    }
+  ],
+  "baseTip": "96a32819066050e53540a629b2a6e2041b6c569b",
+  "changedFiles": [
+    "app/public/index.html",
+    "app/server.js",
+    "app/test.js"
+  ]
+}

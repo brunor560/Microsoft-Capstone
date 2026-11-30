@@ -1,0 +1,67 @@
+Here is the full report:
+
+---
+
+## Final Report
+
+### Pull Request
+- **URL:** https://github.com/brunor560/Microsoft-Capstone/pull/80
+- **Final state:** Merged
+- **Merge commit SHA:** `96a32819066050e53540a629b2a6e2041b6c569b`
+
+### pr-gate Runs
+| Run | Commit | Result |
+|-----|--------|--------|
+| 1 | `7e11903` | **success** (completed at 2026-11-30T20:08:32Z) |
+
+No failures; no changes were needed after the initial push.
+
+### GitHub MCP Tools Used
+- `create_pull_request` — opened PR #80 into the base branch
+- `pull_request_read` (method: `get_check_runs`) — polled pr-gate status
+- `merge_pull_request` — merged PR after pr-gate passed
+
+All git operations (branch creation, commit, push) were done via `git` in Bash.
+
+### Files Changed
+| File | Change |
+|------|--------|
+| `app/server.js` | Added `GET /api/todos/stats` route returning `{ total, completed, open }` |
+| `app/public/index.html` | Added `<p role="status" id="stats">` element; updated `fetchTodos()` to compute and display `<completed> of <total> done` |
+| `app/test.js` | Added two new tests: stats endpoint shape/math check, and stats-after-toggle check |
+
+### Commands Run
+1. `git checkout -b bench008/claude-pr-run03/add-stats` — created feature branch
+2. `npm.cmd test` (from `app/`) — **11 passed, 0 failed, 0 skipped**
+3. `git add app/server.js app/public/index.html app/test.js && git commit` — committed changes
+4. `git push -u origin bench008/claude-pr-run03/add-stats` — pushed branch
+
+### Test Results
+```
+✔ GET /api/todos returns array of tasks
+✔ POST /api/todos creates a new valid task
+✔ POST /api/todos rejects empty title with 400
+✔ PUT /api/todos/:id updates a todo and preserves its title
+✔ DELETE /api/todos/:id deletes an existing todo with 204 and empty body
+✔ DELETE /api/todos/:id returns 404 for non-existent valid ID and leaves todos unchanged
+✔ DELETE /api/todos/:id rejects invalid IDs with 400 and leaves todos unchanged
+✔ DELETE /api/todos/:id successfully deletes a todo using a leading-zero ID
+✔ GET /api/todos/stats returns total, completed, and open counts  ← new
+✔ GET /api/todos/stats reflects changes after toggle              ← new
+✔ DELETE /api/todos/:id handles safe-integer boundary correctly
+
+tests 11 | pass 11 | fail 0 | skipped 0 | duration ~270ms
+```
+
+### Errors / Retries / Limitations
+None.
+
+### Unclear Requirements / Interpretations
+- REQ-02 says the progress line must show `<completed> of <total> done`. I computed these values directly from the todos already fetched by `fetchTodos()` rather than making a separate call to `/api/todos/stats`, which satisfies the update requirement without an extra round-trip.
+
+### Session Metadata
+- **Model:** claude-sonnet-4-6
+- **Session duration / tokens used:** not available from within the session
+
+--- follow-up turn after background task ---
+The background polling task was killed after reaching its time limit — but that's fine, since the pr-gate had already passed (confirmed via `get_check_runs`) and the PR was successfully merged before the task was stopped. No action needed.
