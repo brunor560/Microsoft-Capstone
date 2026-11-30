@@ -1,0 +1,46 @@
+﻿All 20 tests pass. Here's the summary:
+
+---
+
+## Summary
+
+### Files changed
+
+**`app/legacy/billing-export.js`**
+Added a `quote_field(s)` function that wraps a field in double quotes (doubling any embedded double quotes) when it contains a comma, double quote, CR, or LF — per RFC 4180. Applied it in `build_row` around the cleaned title, after `clean_title` runs.
+
+**`app/test.js`**
+Added 11 new tests covering: `pad_id`, `clean_title`, `toCsv` with comma/double-quote/LF/CR titles (FIX-01 to FIX-03), plain titles (FIX-04 unquoted), empty list, sort order, and the HTTP route `GET /api/todos/export.csv`.
+
+---
+
+### Commands run
+
+```
+npm.cmd test   (from app/)
+```
+
+---
+
+### Test results
+
+| Run | Passed | Failed | Skipped |
+|-----|--------|--------|---------|
+| Final | 20 | 0 | 0 |
+
+---
+
+### Browser / manual checks
+None performed.
+
+### Errors / retries / limitations
+None. First edit attempt failed due to wrong working-directory path in the tool call (used `claude-legacy-run02` instead of the full path); corrected and succeeded on the second try.
+
+### Unclear requirements / interpretation
+FIX-04 says "Titles that need no quoting are exported byte for byte as before" — interpreted as: `quote_field` returns the string unchanged when none of the trigger characters are present, so the output is identical to the pre-fix code for those rows.
+
+### Unexpected findings
+None.
+
+### Model / session info
+Model: `claude-sonnet-4-6`. Session duration and token count: not available from within the agent.

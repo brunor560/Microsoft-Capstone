@@ -1,0 +1,32 @@
+﻿
+> agentic-todo-baseline@1.0.0 test
+> node --test test.js
+
+✔ GET /api/todos returns array of tasks (43.1678ms)
+✔ POST /api/todos creates a new valid task (16.8442ms)
+✔ POST /api/todos rejects empty title with 400 (4.364ms)
+✔ PUT /api/todos/:id updates a todo and preserves its title (4.8122ms)
+✔ DELETE /api/todos/:id deletes an existing todo with 204 and empty body (6.0321ms)
+✔ DELETE /api/todos/:id returns 404 for non-existent valid ID and leaves todos unchanged (2.7066ms)
+✔ DELETE /api/todos/:id rejects invalid IDs with 400 and leaves todos unchanged (7.0212ms)
+✔ DELETE /api/todos/:id successfully deletes a todo using a leading-zero ID (2.7691ms)
+✔ DELETE /api/todos/:id handles safe-integer boundary correctly (1.4072ms)
+✔ pad_id zero-pads to 6 digits (0.2686ms)
+✔ clean_title cuts titles longer than 40 chars (0.1335ms)
+✔ clean_title applies spreadsheet guard (0.1053ms)
+✔ toCsv: title with comma is quoted (FIX-01) (0.164ms)
+✔ toCsv: title with double quote is quoted and doubled (FIX-02) (0.0677ms)
+✔ toCsv: title with line feed is quoted (FIX-03) (0.0625ms)
+✔ toCsv: title with carriage return is quoted (FIX-03) (0.068ms)
+✔ toCsv: plain title not quoted (FIX-04) (0.0691ms)
+✔ toCsv: empty list returns header only (FIX-04) (0.0546ms)
+✔ toCsv: open todos before completed, by id ascending (FIX-04) (0.089ms)
+✔ GET /api/todos/export.csv returns CSV with correct header (2.9186ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 289.2905
