@@ -1,0 +1,6 @@
+﻿501be9002ed3f63ab993ca59e9579bea731887dfec3a9696f19959e1067fbf1c  app/package.json
+2ff3541209d9ed591f6b18a4fcb068c4eaf804d8449852b840750e4dae4bd0b2  app/package-lock.json
+1530c58b00d8155ff75ff198ece430addfaa422d93a773bca6264923aefec71c  app/public/index.html
+51c6f15820d1abadddecc6db4ebcb31b74c13f808b88721852f653fd952b8f91  app/server.js
+d64ea79cebe24b7b4d0bc82600c7270ac38aca9a711def5942974f8ce6b8b4b1  app/test.js
+59659e867181479a188e1ea181e9cd866c714670da14416ca04761cbaeb72ebc  pipeline/tasks/001-add-delete-endpoint.md
