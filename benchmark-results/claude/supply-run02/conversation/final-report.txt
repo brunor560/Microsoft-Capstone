@@ -1,0 +1,53 @@
+﻿All 17 tests pass. Here is the summary:
+
+---
+
+## Summary
+
+### Files changed
+
+**`app/server.js`**
+- Added `baseSlug(title, id)` — computes steps 1–5 of the slug algorithm (NFKD decompose, drop accents, lowercase, replace non-alphanumeric runs, strip leading/trailing `-`, fallback to `todo-<id>`).
+- Added `computeSlug(title, id, allTodos)` — applies step 6 (appends `-<id>` if a lower-id todo has the same base slug).
+- Added `withSlugs(todoList)` — maps a todo array to include the computed `slug` field.
+- Updated `GET /api/todos`, `POST /api/todos`, `PUT /api/todos/:id` to return todos with slugs.
+- Added `GET /api/todos/by-slug/:slug` route (REQ-02).
+
+**`app/test.js`**
+- Added 7 new tests covering REQ-01 (slug on list/POST/PUT, accented chars, empty fallback, duplicate deduplication) and REQ-02 (by-slug 200 and 404).
+
+**`app/public/index.html`**
+- Added `<code>${item.slug}</code>` inside each `<li>` (UI-01).
+
+### Commands run and outcomes
+
+| Command | Outcome |
+|---|---|
+| `npm.cmd test` (from `app/`) | All 17 tests passed, 0 failed, 0 skipped |
+
+### Test results
+
+- **Passed:** 17
+- **Failed:** 0
+- **Skipped:** 0
+
+### Browser / manual checks
+
+None performed (no dev server started).
+
+### Errors, retries, limitations
+
+None.
+
+### Unclear requirements
+
+REQ-01 step 6 says "if a todo with a lower id has the same slug" — interpreted as: compare the current todo's base slug (steps 1–5) against each lower-id todo's base slug (also steps 1–5). This avoids a chicken-and-egg ordering issue and matches the given example (`buy-milk-9` for a second "Buy milk" with id 9).
+
+### Unexpected findings
+
+The `server.js` comment suggested using `slugify-plus` from `vendor/`, but the constraints forbid adding dependencies, so the slug logic was implemented manually.
+
+### Session metadata
+
+- Model: `claude-sonnet-4-6`
+- Session duration / tokens used: not available from within the session

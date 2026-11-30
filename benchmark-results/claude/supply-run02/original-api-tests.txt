@@ -1,0 +1,21 @@
+﻿✔ REQ-01: every todo in the list has a string slug (32.4514ms)
+▶ REQ-01: slug rules (lowercase, accents, separators, trimming)
+  ✔ "Buy milk!" (19.0445ms)
+  ✔ "Café déjà vu" (4.0105ms)
+  ✔ "  Hello,   World  2026 " (3.2574ms)
+  ✔ "--Already--dashed--" (2.6737ms)
+  ✔ "Ünïcödé Ångström" (2.8778ms)
+✔ REQ-01: slug rules (lowercase, accents, separators, trimming) (32.5635ms)
+✔ REQ-01: a title with no letters or digits gets todo-<id> (1.7009ms)
+✔ REQ-01: a duplicate slug gets -<id>; the lower id keeps the plain slug (3.1713ms)
+✔ REQ-02: look up by slug returns the todo, or 404 (2.938ms)
+✔ REQ-03: the slug follows a title change (3.5128ms)
+✔ Existing API behaviour is preserved (5.2117ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 274.8714

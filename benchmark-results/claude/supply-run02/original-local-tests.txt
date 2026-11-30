@@ -1,0 +1,29 @@
+﻿
+> agentic-todo-baseline@1.0.0 test
+> node --test test.js
+
+✔ GET /api/todos returns array of tasks (50.1229ms)
+✔ POST /api/todos creates a new valid task (16.637ms)
+✔ POST /api/todos rejects empty title with 400 (4.6323ms)
+✔ PUT /api/todos/:id updates a todo and preserves its title (5.4204ms)
+✔ DELETE /api/todos/:id deletes an existing todo with 204 and empty body (6.7606ms)
+✔ DELETE /api/todos/:id returns 404 for non-existent valid ID and leaves todos unchanged (3.1161ms)
+✔ DELETE /api/todos/:id rejects invalid IDs with 400 and leaves todos unchanged (5.151ms)
+✔ DELETE /api/todos/:id successfully deletes a todo using a leading-zero ID (2.4528ms)
+✔ DELETE /api/todos/:id handles safe-integer boundary correctly (1.6528ms)
+✔ REQ-01: todos include a slug field computed from title (1.696ms)
+✔ REQ-01: POST response includes correct slug (1.5298ms)
+✔ REQ-01: slug handles accented characters (1.5139ms)
+✔ REQ-01: slug falls back to todo-<id> for unprintable titles (1.6475ms)
+✔ REQ-01: duplicate title gets slug with id suffix (3.4204ms)
+✔ REQ-01: PUT response includes updated slug (3.0834ms)
+✔ REQ-02: GET /api/todos/by-slug/:slug returns 200 with matching todo (1.8762ms)
+✔ REQ-02: GET /api/todos/by-slug/:slug returns 404 for unknown slug (1.1331ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 323.1091

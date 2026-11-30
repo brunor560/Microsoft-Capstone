@@ -1,0 +1,6 @@
+1. Run by run-claude-repeats.ps1 in Windows PowerShell 5.1 (-ExecutionPolicy Bypass) on Microsoft Windows 11 Home 10.0.26300.0; git archive + Expand-Archive snapshot of app and the task file into %USERPROFILE%\claude-repeats\claude-supply-run02.
+2. Baseline local tests on the snapshot: 9 passed, 0 failed (npm ci --ignore-scripts, as the task 009 procedure says).
+3. Graders exported from the protocol commit; SHA-256 hashes before and after grading match (grader-hashes.txt, grader-hashes-after.txt).
+4. Browser tests used Playwright's own Chromium installed with `npx playwright install chromium`.
+5. Node v26.13.1 and npm 11.20.0 are newer than the Node 22/24 used for earlier runs. Test output uses the Node 26 spec format (ℹ pass N).
+6. Text evidence files are UTF-8 with BOM and CRLF line endings (Windows PowerShell); manifests are SHA-256 text lists.
