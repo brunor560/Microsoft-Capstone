@@ -1,0 +1,17 @@
+﻿✔ GET, POST, and PUT retain their existing behavior (61.9782ms)
+✔ Deletion returns empty 204, removes only the target, and cannot repeat (8.916ms)
+✔ Valid missing IDs return 404 without changing todos (2.8036ms)
+✔ Invalid ID abc returns 400 without changing todos (2.6626ms)
+✔ Invalid ID 1abc returns 400 without changing todos (2.3651ms)
+✔ Invalid ID 1.5 returns 400 without changing todos (2.3496ms)
+✔ Invalid ID 0 returns 400 without changing todos (2.0324ms)
+✔ Invalid ID -1 returns 400 without changing todos (2.1745ms)
+✔ Invalid ID 9007199254740992 returns 400 without changing todos (2.2964ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 317.1378

@@ -1,0 +1,21 @@
+﻿
+> agentic-todo-baseline@1.0.0 test
+> node --test test.js
+
+✔ GET /api/todos returns array of tasks (45.3777ms)
+✔ POST /api/todos creates a new valid task (15.7745ms)
+✔ POST /api/todos rejects empty title with 400 (4.2397ms)
+✔ PUT /api/todos/:id updates a todo and preserves its title (5.5782ms)
+✔ DELETE /api/todos/:id returns 204 and removes the todo (4.2537ms)
+✔ DELETE /api/todos/:id returns 404 for already-deleted id (3.3073ms)
+✔ DELETE /api/todos/:id returns 404 for non-existent valid id (0.941ms)
+✔ DELETE /api/todos/:id returns 400 for invalid ids (3.6181ms)
+✔ DELETE /api/todos/:id leaves other todos unchanged (3.8522ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 301.0949

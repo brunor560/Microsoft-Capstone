@@ -1,0 +1,19 @@
+﻿All 9 tests pass.
+
+---
+
+**Summary of changes:**
+
+**`app/server.js`** — Added `DELETE /api/todos/:id` handler:
+- Validates the ID: must be all digits (`/^\d+$/`), non-zero, and within `Number.isSafeInteger` range; returns 400 otherwise.
+- Returns 404 if the ID doesn't match any todo.
+- Splices the todo from the array and returns 204 with an empty body on success.
+
+**`app/test.js`** — Added 5 new tests covering:
+1. 204 response + todo removed from list
+2. 404 on second delete of same ID
+3. 404 for a valid but non-existent ID
+4. 400 for all specified invalid IDs (`abc`, `1abc`, `1.5`, `0`, `-1`, `9007199254740992`)
+5. Other todos remain unchanged after a deletion
+
+**Test results:** `9 pass, 0 fail`
