@@ -1,0 +1,2 @@
+* f9cd1f3 Merge pull request #79 from brunor560/bench008/claude-pr-run02/add-stats
+* f9da7b6 feat: add todo statistics endpoint and progress line

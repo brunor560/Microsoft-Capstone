@@ -1,0 +1,75 @@
+{
+  "source": "claude -p --output-format stream-json; usage summed over all result events",
+  "session_id": "aab6ccca-4e6b-4990-83c3-fc63d0eb3ae5",
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 14786,
+    "cache_read_input_tokens": 610895,
+    "output_tokens": 5206
+  },
+  "usage_per_result_event": [
+    {
+      "input_tokens": 20,
+      "cache_creation_input_tokens": 14786,
+      "cache_read_input_tokens": 610895,
+      "output_tokens": 5206,
+      "output_tokens_details": {
+        "thinking_tokens": 55
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 14786,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 1,
+          "output_tokens": 673,
+          "cache_read_input_tokens": 38584,
+          "cache_creation_input_tokens": 217,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 217
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  ],
+  "modelUsage_final": {
+    "claude-sonnet-4-6": {
+      "inputTokens": 20,
+      "outputTokens": 5206,
+      "cacheReadInputTokens": 610895,
+      "cacheCreationInputTokens": 14786,
+      "webSearchRequests": 0,
+      "costUSD": 0.3501345,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 55,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14786,
+      "canonicalModel": "claude-sonnet-4-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "tokens_counted": 630907,
+  "tokens_counted_note": "input + cache_creation + cache_read + output, per RUN-RECORD.md section 3",
+  "token_limit": 400000,
+  "total_cost_usd": 0.3501345,
+  "num_turns": [
+    20
+  ],
+  "duration_ms": [
+    89802
+  ],
+  "permission_denials": []
+}
