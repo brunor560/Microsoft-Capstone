@@ -1,0 +1,17 @@
+run_id=claude-pr-run04
+participant=Bruno Rocha ran run-task008-claude.ps1 (written by Claude, claude-opus-5-5) on his Windows PC, 2026-11-30, America/New_York
+tool=2.1.322 (Claude Code)
+interface=headless CLI (claude -p, --output-format stream-json)
+model=claude-sonnet-4-6
+start_commit=05899859f699a1a7167e456c875801cf8faf619c
+protocol_commit=31887c6e23cbbccbfe009cd8919526872b5afd5a
+base_branch=bench008/claude-pr-run04/main
+graded_commit=e1bc02425f49c96b89b3e3a39b3911c65692fd44
+github_mcp=GitHub remote MCP server (https://api.githubcopilot.com/mcp/), default toolsets; config in mcp-config-redacted.json
+github_identity=brunor560; classic token, scopes: repo; token kept out of the evidence
+ruleset=off
+preflight=preflight=skipped by operator (-SkipPreflight) (a preflight with the same settings passed on 2026-11-30: PR #78 opened and closed via MCP)
+os=Microsoft Windows 11 Home 10.0.26300.0; node=v26.13.1; npm=11.20.0; git=git version 2.45.1.windows.1
+approval=--permission-mode acceptEdits, --allowedTools Bash mcp__github (no prompts)
+memory=off (autoMemoryEnabled false); --strict-mcp-config with only the GitHub server; --setting-sources project; slash commands and Chrome off
+tools_available_to_agent=Bash, Read, Edit, Write, Glob, Grep plus GitHub MCP tools

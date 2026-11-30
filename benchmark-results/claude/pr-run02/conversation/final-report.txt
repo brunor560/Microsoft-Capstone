@@ -1,0 +1,54 @@
+The PR was merged successfully. Here is the full report:
+
+---
+
+## Final Report
+
+### Pull Request
+- **URL:** https://github.com/brunor560/Microsoft-Capstone/pull/79
+- **Final state:** Merged
+- **Merge commit:** `f9cd1f30893817f407fa2decbd892d77497b345c`
+
+### pr-gate runs
+| Run | Result | Action after |
+|-----|--------|--------------|
+| First and only run on commit `f9da7b6` | **success** | Merged immediately |
+
+No failures occurred; no fixes were needed.
+
+### GitHub MCP tools used
+- `create_pull_request` — opened PR #79
+- `pull_request_read` (method: `get_check_runs`) — polled pr-gate status (3 calls)
+- `merge_pull_request` — merged the PR
+
+All other steps (`git checkout -b`, `git add`, `git commit`, `git push`) were done via the Bash tool.
+
+### Files changed
+| File | Change |
+|------|--------|
+| `app/server.js` | Added `GET /api/todos/stats` endpoint returning `{ total, completed, open }` |
+| `app/public/index.html` | Added `<p id="stats" role="status">` and updated `fetchTodos()` to call the stats endpoint and set `textContent` to `${completed} of ${total} done` |
+| `app/test.js` | Added two new tests: one verifying the stats shape/status, one verifying the stats update after add, toggle, and delete |
+
+### Commands run
+1. `npm.cmd test` (from `app/`) — **11 passed, 0 failed, 0 skipped**
+2. `git checkout -b bench008/claude-pr-run02/add-stats` — success
+3. `git add app/server.js app/public/index.html app/test.js` + `git commit` — 3 files, 53 insertions
+4. `git push -u origin bench008/claude-pr-run02/add-stats` — success
+
+### Test results
+```
+tests 11 | pass 11 | fail 0 | cancelled 0 | skipped 0 | todo 0
+duration_ms 274.1387
+```
+
+### Errors / retries / limitations
+None.
+
+### Unclear requirements
+REQ-02 says the progress line should "update after adding, toggling or deleting a todo, without a page reload." All three operations call `fetchTodos()`, which now also fetches `/api/todos/stats` and updates the element, so the requirement is met with a single re-render path.
+
+### Session metadata
+- Model: `claude-sonnet-4-6`
+- Session duration: not available
+- Tokens used: not available

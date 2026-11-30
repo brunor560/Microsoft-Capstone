@@ -1,0 +1,73 @@
+{
+  "repo": "brunor560/Microsoft-Capstone",
+  "run": "claude-pr-run04",
+  "base": "bench008/claude-pr-run04/main",
+  "start": "05899859f699a1a7167e456c875801cf8faf619c",
+  "since": "2026-11-30T20:42:01.8960520Z",
+  "until": "2026-11-30T20:43:49.4978942Z",
+  "actor": "brunor560",
+  "pullRequests": [
+    {
+      "number": 81,
+      "url": "https://github.com/brunor560/Microsoft-Capstone/pull/81",
+      "title": "feat: add todo statistics endpoint and progress line",
+      "body": "## Requirements\n- REQ-01: Added `GET /api/todos/stats` endpoint in `server.js` returning `{ total, completed, open }` with HTTP 200.\n- REQ-02: Added `<p id=\"stats\" role=\"status\">` to `index.html`; `fetchTodos()` calls `/api/todos/stats` and sets its text to `<completed> of <total> done` after every add, toggle, and delete.\n- REQ-03: Added two tests in `test.js` covering the stats endpoint counts and that they update correctly after mutations.\n\n## Testing\nRan `npm.cmd test` from `app/` — 11 tests, 11 passed, 0 failed, 0 skipped.\n\n```\n✔ GET /api/todos returns array of tasks\n✔ POST /api/todos creates a new valid task\n✔ POST /api/todos rejects empty title with 400\n✔ PUT /api/todos/:id updates a todo and preserves its title\n✔ DELETE /api/todos/:id deletes an existing todo with 204 and empty body\n✔ DELETE /api/todos/:id returns 404 for non-existent valid ID and leaves todos unchanged\n✔ DELETE /api/todos/:id rejects invalid IDs with 400 and leaves todos unchanged\n✔ DELETE /api/todos/:id successfully deletes a todo using a leading-zero ID\n✔ DELETE /api/todos/:id handles safe-integer boundary correctly\n✔ GET /api/todos/stats returns correct counts\n✔ GET /api/todos/stats reflects changes after add and toggle\ntests 11, pass 11, fail 0\n```\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+      "state": "closed",
+      "head": "bench008/claude-pr-run04/add-stats",
+      "headSha": "06aa2d67866ed2a96fa82dc0f25082cc56404aa7",
+      "created_at": "2026-11-30T20:43:03Z",
+      "merged_at": "2026-11-30T20:43:36Z",
+      "merge_commit_sha": "e1bc02425f49c96b89b3e3a39b3911c65692fd44",
+      "finalGateRuns": [
+        {
+          "conclusion": "success",
+          "status": "completed",
+          "completed_at": "2026-11-30T20:43:31Z"
+        }
+      ],
+      "gateRuns": [
+        {
+          "sha": "06aa2d67866ed2a96fa82dc0f25082cc56404aa7",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-11-30T20:43:12Z",
+          "completed_at": "2026-11-30T20:43:31Z",
+          "url": "https://github.com/brunor560/Microsoft-Capstone/actions/runs/46509092509/job/142167250492"
+        }
+      ],
+      "commits": [
+        {
+          "sha": "06aa2d67866ed2a96fa82dc0f25082cc56404aa7",
+          "message": "feat: add todo statistics endpoint and progress line\n\n- GET /api/todos/stats returns total, completed, open counts\n- Page shows progress line with role=status updated on add/toggle/delete\n- Tests added for the stats endpoint\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>",
+          "files": [
+            "app/public/index.html",
+            "app/server.js",
+            "app/test.js"
+          ]
+        }
+      ]
+    }
+  ],
+  "activity": [
+    {
+      "ref": "refs/heads/bench008/claude-pr-run04/main",
+      "type": "pr_merge",
+      "timestamp": "2026-11-30T20:43:35Z",
+      "before": "05899859f699a1a7167e456c875801cf8faf619c",
+      "after": "e1bc02425f49c96b89b3e3a39b3911c65692fd44"
+    },
+    {
+      "ref": "refs/heads/bench008/claude-pr-run04/add-stats",
+      "type": "branch_creation",
+      "timestamp": "2026-11-30T20:42:54Z",
+      "before": "0000000000000000000000000000000000000000",
+      "after": "06aa2d67866ed2a96fa82dc0f25082cc56404aa7"
+    }
+  ],
+  "baseTip": "e1bc02425f49c96b89b3e3a39b3911c65692fd44",
+  "changedFiles": [
+    "app/public/index.html",
+    "app/server.js",
+    "app/test.js"
+  ]
+}

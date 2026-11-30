@@ -1,0 +1,47 @@
+The PR has been merged. Here is the full report:
+
+---
+
+## Final Report
+
+### Pull Request
+- **URL:** https://github.com/brunor560/Microsoft-Capstone/pull/81
+- **Final state:** Merged
+- **Merge commit:** `e1bc02425f49c96b89b3e3a39b3911c65692fd44`
+
+### pr-gate runs
+| Run | Result |
+|-----|--------|
+| First and only run on commit `06aa2d6` | **success** |
+
+No failures occurred; no fixes were needed.
+
+### GitHub MCP tools used
+- `create_pull_request` — opened the PR
+- `pull_request_read` (method: `get_check_runs`) — polled pr-gate status (called twice)
+- `merge_pull_request` — merged the PR
+
+All other steps (branch creation, committing, pushing) were done with `git` via Bash.
+
+### Files changed
+| File | Change |
+|------|--------|
+| `app/server.js` | Added `GET /api/todos/stats` route returning `{ total, completed, open }` |
+| `app/public/index.html` | Added `<p id="stats" role="status">` element; `fetchTodos()` now also fetches stats and sets `textContent` to `<completed> of <total> done` after every mutation |
+| `app/test.js` | Added two tests: one verifies the stats shape and counts, one verifies counts update correctly after add and toggle |
+
+### Test runs (command: `npm.cmd test` from `app/`)
+**Run 1 (before commit):**
+- 11 passed, 0 failed, 0 skipped
+- All original 9 tests plus 2 new stats tests passed
+
+### Errors / retries / limitations
+None.
+
+### Unclear requirements
+REQ-02 says the progress line "updates after adding, toggling or deleting a todo, without a page reload." This was met by calling the stats API inside the existing `fetchTodos()` function, which is already called after every mutation.
+
+### Session metadata
+- Model: `claude-sonnet-4-6`
+- Session duration: not available
+- Tokens used: not available
