@@ -1,0 +1,14 @@
+﻿
+Running 4 tests using 1 worker
+
+  ok 1 todo-notes.browser.spec.cjs:32:1 › UI-02: notes are shown with line breaks, bold and links (262ms)
+  ok 2 todo-notes.browser.spec.cjs:47:1 › UI-02: a todo without notes shows no notes element (154ms)
+  ok 3 todo-notes.browser.spec.cjs:55:1 › UI-01: the add form saves notes typed in the Notes box (227ms)
+  ok 4 todo-notes.browser.spec.cjs:66:1 › UI-03: add, toggle and delete still work (376ms)
+
+  4 passed (1.9s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report browser-report[39m
+[36m[39m

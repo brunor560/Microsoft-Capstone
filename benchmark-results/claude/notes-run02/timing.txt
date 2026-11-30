@@ -1,0 +1,6 @@
+start_utc=2026-11-30T19:40:31.3004588Z
+end_utc=2026-11-30T19:44:31.2627716Z
+elapsed_seconds=240
+cli_exit=0
+method=PowerShell Stopwatch around the single claude -p call (prompt on stdin)
+approval_wait_seconds=0 (all actions pre-approved; no prompts)

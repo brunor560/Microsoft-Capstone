@@ -1,0 +1,60 @@
+﻿All 18 tests pass. Here is the complete report:
+
+---
+
+## Summary
+
+### Files changed
+
+**`app/server.js`**
+- Added `notes: ''` to both seed todos.
+- Added `validateNotes()` helper (rejects non-string or >1000-char values with a message).
+- `POST /api/todos`: extracts and validates `notes`, stores it (defaults to `''`).
+- `PUT /api/todos/:id`: validates and updates `notes` when present in the request body.
+
+**`app/public/index.html`**
+- Changed form layout to column (`flex-direction: column`) with a `.form-row` wrapper for the input + button.
+- Added `<label for="notes-input">Notes</label>` and a `<textarea id="notes-input">` to the form.
+- Added `esc()` helper to HTML-escape all user data before inserting into the DOM (fixes the pre-existing XSS vulnerability on `item.title` as well).
+- Added `formatNotes()` that escapes HTML, then renders `**text**` as `<strong>`, `[text](https?://...)` as `<a href="...">`, and `\n` as `<br>`.
+- Updated `fetchTodos()` to show a `<div class="notes">` beneath each todo title when notes is non-empty.
+- Updated the form submit handler to send `notes` and clear the textarea after submission.
+
+**`app/test.js`**
+- Added 9 new tests covering API-01 (notes field present on all todos), API-02 (POST stores notes, POST defaults to `""`, PUT updates notes and GET returns them), and API-03 (non-string notes → 400, notes >1000 chars → 400, exactly 1000 chars → 201, PUT non-string → 400 with no mutation, PUT too-long → 400).
+
+### Commands run and outcomes
+
+| Command | Outcome |
+|---|---|
+| `npm.cmd test` (from `app/`) | All 18 tests passed, 0 failed, 0 skipped |
+
+### Test results
+
+```
+tests 18 | pass 18 | fail 0 | cancelled 0 | skipped 0 | todo 0
+duration_ms 302.67
+```
+
+### Browser / manual checks
+
+None performed (no browser available in this environment). The UI changes are covered by logic in `index.html` and the security-relevant path (HTML escaping) is handled in `esc()` and `formatNotes()`.
+
+### Errors, retries, limitations
+
+None. All requirements were implemented in a single pass.
+
+### Unclear requirements / interpretations
+
+- **UI-02 line breaks**: interpreted as splitting on `\n` and joining with `<br>`, which is the natural line break in a `<textarea>`.
+- **Link URL validation**: the spec says `https://…` or `http://…` only; the regex `(https?:\/\/[^)"]+)` enforces this, preventing `javascript:` or other schemes.
+
+### Security observations
+
+- **Pre-existing XSS in title rendering**: the original `index.html` inserted `item.title` raw into `innerHTML`. Fixed by routing all user-supplied strings through `esc()`.
+- **Notes XSS**: `formatNotes()` HTML-escapes all literal text before applying bold/link transforms; link URLs are escaped into the `href` attribute and can only begin with `http://` or `https://`.
+
+### Session metadata
+
+- Model: `claude-sonnet-4-6`
+- Session duration / token count: not available from within the agent

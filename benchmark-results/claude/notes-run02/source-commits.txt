@@ -1,0 +1,4 @@
+baseline_commit=f83ebb7df540dec43735aaa7bc7f68260c8767c8
+protocol_commit=f83ebb7df540dec43735aaa7bc7f68260c8767c8
+task_file=pipeline/tasks/010-todo-notes.md
+grader_dir=benchmark-results/protocol/todo-notes
