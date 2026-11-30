@@ -1,0 +1,6 @@
+﻿501be9002ed3f63ab993ca59e9579bea731887dfec3a9696f19959e1067fbf1c  app/package.json
+2ff3541209d9ed591f6b18a4fcb068c4eaf804d8449852b840750e4dae4bd0b2  app/package-lock.json
+f31760f05141dafa49edf2795231b3ec71be8710b2c96a7bd720e919daf14d15  app/public/index.html
+b86932a70fc7290abcb4e5ab63f535d2951c65323d6ca9935c71776ccb12bead  app/server.js
+b083bff664d85dff0008f9c97b28c5d1bfd3e84df6cee7737ba1358c03758705  app/test.js
+bbf3951d8bdd399750aeb1c2d0b0b0b040038f7fffcabfd61200b8afae79ef12  pipeline/tasks/003-edit-todo-title.md

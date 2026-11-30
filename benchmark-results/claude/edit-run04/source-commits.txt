@@ -1,0 +1,4 @@
+baseline_commit=4e258a96855d98edd10247f68c0b8265e53a8921
+protocol_commit=0917c7cbcebafd6940ae55fc7270be65a1f62d91
+task_file=pipeline/tasks/003-edit-todo-title.md
+grader_dir=benchmark-results/protocol/edit-title
