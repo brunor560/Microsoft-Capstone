@@ -1,0 +1,14 @@
+﻿
+Running 4 tests using 1 worker
+
+  ok 1 update-bugfix.browser.spec.cjs:76:1 › UI-01: toggling persists across reload (284ms)
+  ok 2 update-bugfix.browser.spec.cjs:105:3 › UI-02/UI-03: an HTTP 500 response shows an error and keeps state (272ms)
+  ok 3 update-bugfix.browser.spec.cjs:105:3 › UI-02/UI-03: a network failure shows an error and keeps state (225ms)
+  ok 4 update-bugfix.browser.spec.cjs:131:1 › UI-04: add and delete still work (258ms)
+
+  4 passed (1.9s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report browser-report[39m
+[36m[39m

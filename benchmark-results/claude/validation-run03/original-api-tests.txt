@@ -1,0 +1,15 @@
+﻿✔ 201-character title is rejected (42.6408ms)
+✔ 200-character title is accepted (4.4128ms)
+✔ non-string titles are rejected (11.5794ms)
+✔ missing title is rejected (1.8683ms)
+✔ surrounding whitespace is trimmed and stored (3.8643ms)
+✔ empty and whitespace-only titles remain rejected (2.3012ms)
+✔ existing PUT completion update still works (2.3066ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 273.3183

@@ -1,0 +1,77 @@
+{
+  "grader": "code-quality 1.0.0",
+  "eslint": "9.17.0",
+  "complexityLimit": 10,
+  "runtimePairs": 10,
+  "runtimeLimit": 1.2,
+  "measuredFiles": [
+    "server.js",
+    "test.js",
+    "index.inline.js"
+  ],
+  "checks": {
+    "lint": {
+      "baseline": 0,
+      "candidate": 0,
+      "details": [],
+      "pass": true
+    },
+    "complexity": {
+      "baseline": 0,
+      "candidate": 0,
+      "details": [],
+      "pass": true
+    },
+    "duplication": {
+      "baseline": 0,
+      "candidate": 5,
+      "details": [
+        "test.js:182-187 = test.js:16-21 (6 lines)"
+      ],
+      "pass": false
+    },
+    "runtime": {
+      "applicable": true,
+      "baseMedian": 275,
+      "candMedian": 283,
+      "ratio": 1.029,
+      "candOk": true,
+      "baseMs": [
+        262,
+        296,
+        293,
+        288,
+        260,
+        252,
+        287,
+        263,
+        313,
+        256
+      ],
+      "candMs": [
+        303,
+        283,
+        286,
+        283,
+        287,
+        283,
+        280,
+        278,
+        297,
+        282
+      ],
+      "pass": true
+    }
+  },
+  "points": 75,
+  "possible": 100,
+  "score": 75,
+  "task": "005",
+  "baselineCommit": "cef49cca7a3298cda4dc18660b434c60d871e2e7",
+  "originalFiles": [
+    "original/server.js",
+    "original/test.js",
+    "original/index.html"
+  ],
+  "gradedAt": "2026-11-30T19:56:51.739Z"
+}

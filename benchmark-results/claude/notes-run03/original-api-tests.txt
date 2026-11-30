@@ -1,0 +1,23 @@
+﻿✔ API-01: existing todos have notes "" (32.7012ms)
+✔ API-01: a new todo without notes has notes "" (15.9991ms)
+✔ API-02: POST stores notes exactly as sent (6.0575ms)
+✔ API-02: PUT updates notes and keeps the rest (5.4395ms)
+▶ API-03: invalid notes are rejected with 400 and change nothing
+  ✔ POST with a number (5.5403ms)
+  ✔ PUT with a number (2.6135ms)
+  ✔ POST with an object (3.2707ms)
+  ✔ PUT with an object (2.2943ms)
+  ✔ POST with null (3.3307ms)
+  ✔ PUT with null (2.0695ms)
+  ✔ POST with 1001 characters (2.7275ms)
+  ✔ PUT with 1001 characters (1.4959ms)
+✔ API-03: invalid notes are rejected with 400 and change nothing (26.9792ms)
+✔ API-04: existing behaviour is preserved (4.651ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 297.8853

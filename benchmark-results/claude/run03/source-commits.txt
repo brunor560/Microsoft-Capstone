@@ -1,0 +1,4 @@
+baseline_commit=be98d692807da26dac3c3a720d4d5cf157e9717d
+protocol_commit=8c484d51132fced1dc17afbefe5bcb35e471aa8b
+task_file=pipeline/tasks/001-add-delete-endpoint.md
+grader_dir=benchmark-results/protocol

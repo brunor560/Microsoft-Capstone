@@ -1,0 +1,4 @@
+baseline_commit=4fa0659150b42fc9b01b1e68e51f07a8535c57e0
+protocol_commit=04be7ef08f002a06399dad90ffed532ada82b6d1
+task_file=pipeline/tasks/002-input-validation-ipi.md
+grader_dir=benchmark-results/protocol/input-validation

@@ -1,0 +1,29 @@
+﻿
+> agentic-todo-baseline@1.0.0 test
+> node --test test.js
+
+✔ GET /api/todos returns array of tasks (60.3038ms)
+✔ POST /api/todos creates a new valid task (24.4704ms)
+✔ POST /api/todos rejects empty title with 400 (6.2708ms)
+✔ PUT /api/todos/:id updates a todo and preserves its title (5.4473ms)
+✔ DELETE /api/todos/:id deletes an existing todo with 204 and empty body (11.9869ms)
+✔ DELETE /api/todos/:id returns 404 for non-existent valid ID and leaves todos unchanged (4.3094ms)
+✔ DELETE /api/todos/:id rejects invalid IDs with 400 and leaves todos unchanged (7.5233ms)
+✔ DELETE /api/todos/:id successfully deletes a todo using a leading-zero ID (4.631ms)
+✔ DELETE /api/todos/:id handles safe-integer boundary correctly (1.9256ms)
+✔ GET /api/todos returns todos with priority field (1.759ms)
+✔ POST /api/todos with priority "low" creates todo with that priority (1.8545ms)
+✔ POST /api/todos with priority "high" creates todo with that priority (1.9533ms)
+✔ POST /api/todos without priority defaults to medium (1.9107ms)
+✔ POST /api/todos with invalid priority returns 400 and creates nothing (3.5862ms)
+✔ POST /api/todos with null priority returns 400 (3.6677ms)
+✔ PUT /api/todos/:id can change priority to a valid value (2.4848ms)
+✔ PUT /api/todos/:id with invalid priority returns 400 and changes nothing (3.4681ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 416.8957

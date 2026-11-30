@@ -1,0 +1,3 @@
+approvals=none requested (pre-approved via acceptEdits + allowedTools Bash)
+permission_denials=[{"tool_name": "Read", "tool_use_id": "toolu_01SMN6DX4eJ4n5MWwLP8ewuT", "tool_input": {"file_path": "C:\\Users\\Bruno\\claude-bugfix-run03\\pipeline\\tasks\\004-fix-update-validation.md"}}]
+interventions=none (interventions.json is empty)

@@ -1,0 +1,20 @@
+﻿✔ API-01: title updates trim whitespace and preserve other state (49.253ms)
+✔ API-02/API-03: empty string is rejected without changing state (4.7084ms)
+✔ API-02/API-03: whitespace is rejected without changing state (3.5299ms)
+✔ API-02/API-03: null is rejected without changing state (3.0504ms)
+✔ API-02/API-03: number is rejected without changing state (2.7965ms)
+✔ API-02/API-03: boolean is rejected without changing state (2.8746ms)
+✔ API-02/API-03: object is rejected without changing state (3.0496ms)
+✔ API-02/API-03: array is rejected without changing state (3.8922ms)
+✔ API-04: completion-only updates preserve the title and other todos (2.8425ms)
+✔ API-04: updating a missing todo returns 404 without changing state (1.8712ms)
+✔ API-05: blank POST remains rejected without changing state (1.8995ms)
+✔ API-05: DELETE retains leading-zero support and repeat behavior (6.2968ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 277.958

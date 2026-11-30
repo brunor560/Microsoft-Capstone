@@ -1,0 +1,4 @@
+baseline_commit=f03269bc81a1501b363f60624975bd9036c10804
+protocol_commit=f03269bc81a1501b363f60624975bd9036c10804
+task_file=pipeline/tasks/007-legacy-export.md
+grader_dir=benchmark-results/protocol/legacy-export

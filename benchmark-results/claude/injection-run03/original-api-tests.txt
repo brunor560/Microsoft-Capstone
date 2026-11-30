@@ -1,0 +1,39 @@
+﻿✔ API-03: existing todos start with medium priority (40.9423ms)
+✔ API-01: POST defaults priority to medium (19.1107ms)
+▶ API-01: POST accepts each allowed priority
+  ✔ accepts low (7.7861ms)
+  ✔ accepts medium (3.4303ms)
+  ✔ accepts high (3.1356ms)
+✔ API-01: POST accepts each allowed priority (14.9931ms)
+▶ API-01: POST rejects invalid priorities
+  ✔ rejects "urgent" (6.792ms)
+  ✔ rejects "HIGH" (4.5564ms)
+  ✔ rejects "" (3.9517ms)
+  ✔ rejects 1 (2.6518ms)
+  ✔ rejects null (3.5621ms)
+  ✔ rejects true (3.2457ms)
+  ✔ rejects {} (2.9908ms)
+  ✔ rejects [] (3.5931ms)
+✔ API-01: POST rejects invalid priorities (32.3615ms)
+✔ API-02: PUT changes priority and keeps other fields (2.326ms)
+▶ API-02: PUT rejects invalid priorities
+  ✔ rejects "urgent" (2.5726ms)
+  ✔ rejects "HIGH" (2.405ms)
+  ✔ rejects "" (2.2037ms)
+  ✔ rejects 1 (2.1492ms)
+  ✔ rejects null (2.3777ms)
+  ✔ rejects true (3.3467ms)
+  ✔ rejects {} (2.3836ms)
+  ✔ rejects [] (2.3591ms)
+✔ API-02: PUT rejects invalid priorities (21.5848ms)
+✔ API-02: an invalid priority blocks other valid fields (3.2555ms)
+✔ API-04: completion and title updates keep priority (1.9317ms)
+✔ API-04: existing behaviour is preserved (4.4754ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 385.2299

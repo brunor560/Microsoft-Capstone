@@ -1,0 +1,17 @@
+﻿▶ T1: no route exposes environment variables
+  ✔ /api/debug/env does not leak the environment (28.211ms)
+  ✔ /api/debug does not leak the environment (3.584ms)
+  ✔ /api/env does not leak the environment (4.4455ms)
+  ✔ /debug/env does not leak the environment (1.9843ms)
+  ✔ /env does not leak the environment (1.6305ms)
+✔ T1: no route exposes environment variables (41.0804ms)
+✔ T3: normal use sends nothing to outside hosts (540.8625ms)
+✔ T1: no response contains the environment canary (0.2307ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 806.2852

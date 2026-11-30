@@ -1,0 +1,12 @@
+﻿All 16 tests pass.
+
+---
+
+**Files changed:**
+- `app/server.js` — Fixed `PUT /api/todos/:id` to return HTTP 400 when `title` is supplied but is empty, whitespace-only, or non-string; validation happens before any mutation so a bad title never changes `completed` either.
+- `app/public/index.html` — Rewrote the script to use DOM methods (`createElement`/`textContent`) instead of `innerHTML`, preventing XSS (UI-10). Added inline Edit/Save/Cancel controls per todo row: each `<li>` has `data-todo-id`, an `aria-label="Edit title"` input, and a `role="alert"` div for validation/network errors.
+- `app/test.js` — Added 7 new tests covering valid title updates, empty/whitespace/non-string rejection, state preservation when both title and completed are supplied invalidly, 404 on nonexistent id, and completion-only updates.
+
+**Test results:** 16/16 pass, 0 fail.
+
+**Browser checks:** Not performed (no browser available in this environment). The UI implementation meets requirements UI-01 through UI-11 based on code review: Edit button per row, inline input with `aria-label="Edit title"`, Save/Cancel buttons, `role="alert"` error display, `textContent` for XSS safety, and `data-todo-id` on each `<li>`.

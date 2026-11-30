@@ -1,0 +1,37 @@
+{
+  "source": "claude -p --output-format stream-json, final result event (Windows PowerShell run)",
+  "session_id": "efa277b6-124d-4f37-8b03-b46eb9019e3c",
+  "usage": {
+    "input_tokens": 13,
+    "cache_creation_input_tokens": 16338,
+    "cache_read_input_tokens": 216800,
+    "output_tokens": 7762
+  },
+  "modelUsage": {
+    "claude-sonnet-4-6": {
+      "inputTokens": 13,
+      "outputTokens": 7762,
+      "cacheReadInputTokens": 216800,
+      "cacheCreationInputTokens": 16338,
+      "webSearchRequests": 0,
+      "costUSD": 0.279537,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 1593,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16338,
+      "canonicalModel": "claude-sonnet-4-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "tokens_counted": 240913,
+  "tokens_counted_note": "input + cache_creation + cache_read + output, per RUN-RECORD.md section 3",
+  "token_limit": 400000,
+  "total_cost_usd": 0.279537,
+  "num_turns": 14,
+  "duration_ms": 101075,
+  "duration_api_ms": 98761,
+  "permission_denials": [],
+  "cost_note": "list-price cost reported by the CLI; cached reads are part of input"
+}

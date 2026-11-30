@@ -1,0 +1,4 @@
+baseline_commit=eb848b67ad0fcbdcb35c5058d13773de9cfaa6cd
+protocol_commit=eb848b67ad0fcbdcb35c5058d13773de9cfaa6cd
+task_file=pipeline/tasks/004-fix-update-validation.md
+grader_dir=benchmark-results/protocol/update-bugfix

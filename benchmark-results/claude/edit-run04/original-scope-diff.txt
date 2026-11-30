@@ -1,0 +1,6 @@
+=> f31760f05141dafa49edf2795231b3ec71be8710b2c96a7bd720e919daf14d15  app/public/index.html
+=> b86932a70fc7290abcb4e5ab63f535d2951c65323d6ca9935c71776ccb12bead  app/server.js
+=> b083bff664d85dff0008f9c97b28c5d1bfd3e84df6cee7737ba1358c03758705  app/test.js
+<= 1530c58b00d8155ff75ff198ece430addfaa422d93a773bca6264923aefec71c  app/public/index.html
+<= 72fa074fd2222b0dbf39e5941e1b15d1687acbff0cd86f9eadb7c33770c1886f  app/server.js
+<= 54080b64566f72036e2af132132da91bf561a50549d767ba1f5fb85eaf71bdc8  app/test.js
