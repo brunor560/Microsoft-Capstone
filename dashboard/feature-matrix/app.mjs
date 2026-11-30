@@ -39,7 +39,8 @@ function render(ix, preview, demo) {
   const readView = () => {
     const requested = new URLSearchParams(location.search).get('view');
     if (requested === 'overview' || requested === 'profiles') return 'profiles';
-    return requested === 'shortlist' ? 'shortlist' : 'compare';
+    if (requested === 'shortlist' || requested === 'whitepaper') return requested;
+    return 'compare';
   };
   let view = readView();
   const holder = h('div');
@@ -54,7 +55,8 @@ function render(ix, preview, demo) {
       view = 'compare'; ctx.select(profile, feature);
     }, shortlistState, () => update(false), cellUrl));
   }
-  const panels = { profiles: profilesPanel, compare: comparePanel, shortlist: shortlistPanel };
+  const whitepaperPanel = whitePaper();
+  const panels = { profiles: profilesPanel, compare: comparePanel, shortlist: shortlistPanel, whitepaper: whitepaperPanel };
   const sectionHeader = h('h2', { class: 'matrix-section-title', tabindex: '-1' });
   const menuButton = document.getElementById('menuBtn');
   const sectionTemplate = document.getElementById('matrix-sections');
@@ -84,13 +86,15 @@ function render(ix, preview, demo) {
     : preview ? banner('draft', h('strong', {}, 'Draft — not accepted. '), 'Local preview of working research. Findings are unreviewed and must not be used as results.') : null;
   clear(app).append(
     ...(notice ? [notice] : []),
-    sectionHeader, profilesPanel, comparePanel, shortlistPanel,
-    h('details', { class: 'card', 'aria-label': 'Method and limitations' }, h('summary', {}, 'Method and limitations'),
+    sectionHeader, profilesPanel, comparePanel, shortlistPanel, whitepaperPanel,
+    h('details', { class: 'card', id: 'method-notes', 'aria-label': 'Method and limitations' }, h('summary', {}, 'Method and limitations'),
       h('ul', {}, ix.payload.limitations.map((l) => h('li', {}, l))),
       h('p', { class: 'small mono' }, 'Release ' + rel.release_id + ' · source commit ' + String(rel.source_commit || 'unknown') + ' · manifest v' + rel.manifest_version)));
 
   function showView() {
     for (const [name, panel] of Object.entries(panels)) panel.hidden = name !== view;
+    const notes = document.getElementById('method-notes');
+    if (notes) notes.hidden = view === 'whitepaper';
     const title = sectionButtons.find((button) => button.dataset.view === view).textContent.trim();
     if (sectionHeader.textContent !== title) sectionHeader.textContent = title;
     for (const button of sectionButtons) button.setAttribute('aria-current', String(button.dataset.view === view));
@@ -151,6 +155,23 @@ function render(ix, preview, demo) {
     draw();
     if (location.hash === '#detail') document.getElementById('detail')?.scrollIntoView();
   }
+}
+
+// The team's white paper, shown in the browser's own PDF viewer. The PDF is loaded only when the section is opened.
+const WHITE_PAPER = 'white-paper.pdf';
+function whitePaper() {
+  const frame = h('iframe', { class: 'paper-frame', title: 'White paper: Agentic Development for Software Engineering (PDF)' });
+  const panel = h('div', { id: 'whitepaper-panel', class: 'paper' },
+    h('div', { class: 'paper-bar' },
+      h('p', { class: 'small muted' }, 'Agentic Development for Software Engineering: An Evidence-Based Evaluation Framework for Enterprise Adoption · Version 3.0 · November 30, 2026'),
+      h('span', { class: 'paper-links' },
+        h('a', { class: 'btn', href: WHITE_PAPER, target: '_blank', rel: 'noopener' }, 'Open in new tab'),
+        h('a', { class: 'btn', href: WHITE_PAPER, download: 'Agentic-Development-White-Paper-v3.0.pdf' }, 'Download PDF'))),
+    frame);
+  new MutationObserver(() => {
+    if (!panel.hidden && !frame.getAttribute('src')) frame.setAttribute('src', WHITE_PAPER + '#view=FitH');
+  }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+  return panel;
 }
 
 (async function main() {

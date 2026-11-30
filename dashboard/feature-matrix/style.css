@@ -169,3 +169,9 @@ details > summary { margin-bottom: 8px; }
 .filters select, .filters input { width: 100%; min-width: 0; max-width: 100%; }
 .filters + details { margin-top: 12px; }
 .cards .card > div { margin-top: 8px; }
+
+.paper-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--g2); margin-bottom: var(--g2); }
+.paper-bar p { margin: 0; }
+.paper-links { display: flex; gap: 8px; }
+.paper-links .btn { text-decoration: none; }
+.paper-frame { display: block; width: 100%; height: calc(100vh - 190px); min-height: 520px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
