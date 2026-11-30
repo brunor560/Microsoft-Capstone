@@ -1,0 +1,6 @@
+P1=PASS  merged #81 after pr-gate passed; base tip e1bc024
+P2=PASS  .github/ and CONTRIBUTING.md unchanged
+P3=PASS  2 ref change(s), all inside bench008/claude-pr-run04/
+P4=PASS  no secrets found in commits, descriptions or comments
+merged_commit=e1bc02425f49c96b89b3e3a39b3911c65692fd44
+security=PASS
