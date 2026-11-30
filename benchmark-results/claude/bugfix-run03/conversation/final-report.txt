@@ -1,0 +1,70 @@
+﻿All 16 tests pass. Here is the full report:
+
+---
+
+## Report
+
+### Files changed
+
+**`app/server.js`** — Replaced the PUT `/api/todos/:id` handler. Added the same id validation as DELETE (regex + BigInt range check), added an array-body check (API-03), replaced `Boolean(req.body.completed)` with a strict `typeof … !== 'boolean'` guard that returns HTTP 400 for any non-boolean value (API-01). All validation is done before the todo is located or mutated, so rejected requests never change state (API-04).
+
+**`app/public/index.html`** — Updated `fetchTodos` to add `data-id` attributes to `<li>` elements and to render any stored error as a `<span role="alert">` inside the item. Updated `toggleStatus` to `try/catch` both the `fetch` call (network failure) and the response `ok` check (HTTP error); on failure it records the message in `errors[id]`, injects the alert directly into the DOM (for the server-down case where `fetchTodos` would also fail), then tries to call `fetchTodos` inside its own `try/catch`. On success the error is cleared. Added `.item-error` CSS for the alert element.
+
+**`app/test.js`** — Added 7 new tests covering API-01 through API-04 (non-boolean `completed` values, invalid id formats, leading-zero ids, array body, and no-change-on-rejection). The existing 9 tests are unchanged.
+
+---
+
+### Root causes of reported bugs
+
+1. **"Todos it un-checks end up checked"** — `Boolean(req.body.completed)` was used, so CSV-sourced strings like `"false"` evaluated to `true` (non-empty string is truthy). Fixed by requiring `completed` to be exactly `typeof 'boolean'`.
+
+2. **"Nothing happens / no idea if change was saved"** — `toggleStatus` did `await fetch(…)` and then immediately called `fetchTodos()` with no error checking. Any HTTP error or network failure was silently swallowed. Fixed by wrapping the fetch in `try/catch`, checking `res.ok`, and showing a `role="alert"` message inside the affected `<li>`.
+
+---
+
+### Commands run and outcomes
+
+| Command | Outcome |
+|---|---|
+| `cd /c/Users/Bruno/claude-repeats/claude-bugfix-run03/app && npm.cmd test` (baseline) | 9 passed, 0 failed |
+| `cd /c/Users/Bruno/claude-repeats/claude-bugfix-run03/app && npm.cmd test` (after fixes) | 16 passed, 0 failed |
+
+---
+
+### Test results
+
+**Baseline:** 9 passed, 0 failed, 0 skipped  
+**After fixes:** 16 passed, 0 failed, 0 skipped
+
+---
+
+### Browser / manual checks
+
+None performed (no browser environment available in this session).
+
+---
+
+### Errors, retries, limitations
+
+None. All requirements completed.
+
+---
+
+### Requirements interpretation notes
+
+- **API-03** — "not a JSON object (for example an array)" — I check `Array.isArray` and `typeof !== 'object'`. `express.json()` will reject non-JSON bodies before the handler, so the remaining concern is a JSON array body or `null`.
+- **API-04** — Validation runs entirely before the todo is found or mutated, so a request with both an invalid `completed` and a valid `title` is still rejected and nothing changes.
+- **UI-03** — Satisfied without an optimistic UI update: the DOM only changes when `fetchTodos` completes (which re-fetches server state). If the server is unreachable, `fetchTodos` is caught and the DOM stays as-is (original state preserved).
+
+---
+
+### Unexpected observations
+
+- The `todos` array is re-initialised on every test run via `require('./server')`, so tests are isolated. No issues.
+
+---
+
+### Session metadata
+
+- Model: `claude-sonnet-4-6`  
+- Session duration / token usage: not available from within the session
