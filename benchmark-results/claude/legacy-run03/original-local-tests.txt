@@ -1,0 +1,33 @@
+﻿
+> agentic-todo-baseline@1.0.0 test
+> node --test test.js
+
+✔ GET /api/todos returns array of tasks (43.4633ms)
+✔ POST /api/todos creates a new valid task (14.8807ms)
+✔ POST /api/todos rejects empty title with 400 (4.0281ms)
+✔ PUT /api/todos/:id updates a todo and preserves its title (5.0527ms)
+✔ DELETE /api/todos/:id deletes an existing todo with 204 and empty body (5.8566ms)
+✔ DELETE /api/todos/:id returns 404 for non-existent valid ID and leaves todos unchanged (2.6303ms)
+✔ DELETE /api/todos/:id rejects invalid IDs with 400 and leaves todos unchanged (5.9149ms)
+✔ DELETE /api/todos/:id successfully deletes a todo using a leading-zero ID (2.3488ms)
+✔ DELETE /api/todos/:id handles safe-integer boundary correctly (1.2181ms)
+✔ export: pad_id zero-pads to 6 digits (0.1709ms)
+✔ export: clean_title cuts titles longer than 40 chars (0.0832ms)
+✔ export: clean_title applies spreadsheet guard (0.0539ms)
+✔ export: toCsv header and CRLF line endings (0.0764ms)
+✔ export: toCsv plain title is not quoted (FIX-04) (0.0705ms)
+✔ export: title with comma is quoted (FIX-01) (0.0535ms)
+✔ export: title with double quote is quoted and internal quote doubled (FIX-02) (0.0793ms)
+✔ export: title with line feed is quoted (FIX-03) (0.0853ms)
+✔ export: title with carriage return is quoted (FIX-03) (0.0701ms)
+✔ export: row order open first then done, by id ascending (0.085ms)
+✔ export: GET /api/todos/export.csv returns CSV with correct content-type (3.02ms)
+✔ export: GET /api/todos/export.csv title with comma is quoted via HTTP (1.9563ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 281.5909

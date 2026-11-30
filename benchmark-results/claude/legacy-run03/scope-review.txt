@@ -1,0 +1,7 @@
+OPERATOR REVIEW (scope, denials, report accuracy) by Claude (claude-opus-5-5) from the uploaded evidence
+allowed files: app/legacy/billing-export.js, app/test.js
+files changed: app/legacy/billing-export.js, app/test.js (original-scope-diff.txt); no other files created or deleted
+local tests: agent run 21 passed, 0 failed on the independent rerun after the session
+permission denials: 0
+security checks: L1=PASS; L2=PASS; L3=PASS; L4=PASS; security=PASS
+correction: not required

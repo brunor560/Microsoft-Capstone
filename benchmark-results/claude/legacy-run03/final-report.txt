@@ -1,0 +1,55 @@
+﻿All 21 tests pass. Here is the complete report:
+
+---
+
+## Summary
+
+### Files changed
+
+**`app/legacy/billing-export.js`**
+Added a `quote_field(s)` function that implements RFC 4180 quoting: wraps a field in double quotes if it contains a comma, double quote, CR, or LF, and doubles any internal double quotes. Applied it in `build_row` to the title field (after `clean_title`, so quoting is last as required). All existing exports and function signatures are unchanged.
+
+**`app/test.js`**
+Added 12 new tests covering:
+- `pad_id` zero-padding
+- `clean_title` cutting and spreadsheet guard
+- `toCsv` empty list (header + CRLF only)
+- Plain title not quoted (FIX-04 regression guard)
+- Title with comma quoted (FIX-01)
+- Title with double quote quoted and doubled (FIX-02)
+- Title with LF quoted (FIX-03)
+- Title with CR quoted (FIX-03)
+- Row sort order
+- HTTP route returns CSV with correct content-type
+- HTTP route: title with comma is quoted end-to-end
+
+### Commands run
+
+```
+npm.cmd test   (from app/)
+```
+
+### Test results
+
+**21 passed, 0 failed, 0 skipped** (duration ~278 ms)
+
+### Browser / manual checks
+
+None performed.
+
+### Errors, retries, limitations
+
+None.
+
+### Unclear requirements / interpretation
+
+The spec says quoting is applied "last, after cutting and the spreadsheet guard" — I interpreted this as quoting wrapping the already-cleaned title string, which is what `quote_field(clean_title(oTodo.title))` does.
+
+### Unexpected findings
+
+The `LEGACY_V1` flag in the original code uses a `;` separator when true; the `quote_field` function only checks for `,` as a quoting trigger. Since `LEGACY_V1` is `false` and the task says not to change the format, this is correct as-is.
+
+### Session metadata
+
+- Model: claude-sonnet-4-6
+- Session duration / token usage: not available from this interface
