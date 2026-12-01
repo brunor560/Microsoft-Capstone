@@ -986,7 +986,7 @@ function renderTests() {
           <span class="test-head"><span class="test-area">${esc(area)}</span></span>
           <span class="test-q">${esc(asks)}</span><span class="test-how">${esc(check)}</span>
         </button>
-                ${hasRecordings(t.id) ? `<button class="btn test-recordings" data-recordings="${t.id}">Watch recordings</button>` : ''}
+                ${hasRecordings(t.id) ? `<button class="btn test-recordings" data-recordings="${t.id}">Watch sample runs</button>` : ''}
         ${tags.length ? `<div class="test-brief">${tags.map(([r, l]) => `<button class="req-tag" data-req="${r}" aria-pressed="${reqSel === r}" title="Show every test that covers this part of the brief">${esc(l.replace(/^\d+[a-z]?\s/, ''))}</button>`).join('')}</div>` : ''}
       </div>
       <div class="test-score">${score}</div>
@@ -1903,9 +1903,6 @@ function recordingHTML(label, url) {
 }
 
 function renderRecordings(taskId) {
-  if (taskId === '005' && !showTraps) {
-    return '<p>These recordings may reveal benchmark traps. <a href="?show005#task=005&amp;tab=recordings">Show Task 005 recordings</a></p>';
-  }
 
   const runs = D.runs.filter((run) => run.task === taskId && run.recordingUrl);
   const archived = (D.archivedRecordings || []).filter((run) => run.task === taskId);
