@@ -92,6 +92,7 @@ function render(ix, preview, demo) {
       h('p', { class: 'small mono' }, 'Release ' + rel.release_id + ' · source commit ' + String(rel.source_commit || 'unknown') + ' · manifest v' + rel.manifest_version)));
 
   function showView() {
+    if (view !== 'profiles') profilesPanel.querySelector('dialog[open]')?.close();
     for (const [name, panel] of Object.entries(panels)) panel.hidden = name !== view;
     const notes = document.getElementById('method-notes');
     if (notes) notes.hidden = view === 'whitepaper';
