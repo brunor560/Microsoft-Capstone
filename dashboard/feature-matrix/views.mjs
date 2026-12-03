@@ -3,7 +3,7 @@ import { h } from './dom.mjs';
 import { STATUSES, cellLabel, evidenceLabel, matchLabel, reviewLines, safeHref } from './matrix-logic.mjs';
 
 import { profileScope, toolName } from './tool-brand.mjs';
-import { accountScope, scopeWording } from './profile-scope.mjs';
+import { accountScope, scopeWording, surfaceName } from './profile-scope.mjs';
 
 const MARK = { 'built-in': '✓', config: '＋', custom: '</>', unavailable: '✕', ne: '?', pending: '…' };
 const list = (items) => (items && items.length ? h('ul', {}, items.map((i) => h('li', {}, i))) : h('p', { class: 'muted' }, 'None recorded.'));
@@ -20,12 +20,47 @@ export function profileCard(p, categories) {
     ['Account and tier scope', accountScope(p)], ['Documentation accessed', p.source_access_date],
   ];
   const href = safeHref(p.documentation_base);
+  const dialogId = 'profile-dialog-' + p.id;
+  const titleId = dialogId + '-title';
+  const surfaceId = dialogId + '-surface';
+  const trigger = h('summary', {
+    class: 'btn profile-open', 'aria-haspopup': 'dialog', 'aria-controls': dialogId,
+  }, 'Profile details');
+  let backdropPress = false;
+  const dialog = h('dialog', {
+    class: 'profile-dialog', id: dialogId, 'aria-labelledby': titleId, 'aria-describedby': surfaceId,
+    onpointerdown: (event) => { backdropPress = event.target === dialog; },
+    onclick: (event) => {
+      if (backdropPress && event.target === dialog) dialog.close();
+    },
+    onclose: () => { disclosure.open = false; },
+  },
+    h('header', { class: 'profile-dialog-head' },
+      h('div', {},
+        h('h2', { id: titleId }, toolName(p)),
+        h('div', { id: surfaceId, class: 'profile-dialog-surface' }, surfaceName(p))),
+      h('form', { method: 'dialog' },
+        h('button', { class: 'btn profile-dialog-close', type: 'submit', autofocus: true }, 'Close'))),
+    h('div', { class: 'profile-dialog-body' },
+      h('dl', { class: 'profile-facts' }, rows.map(([label, value]) =>
+        h('div', { class: 'profile-fact' }, h('dt', {}, label), h('dd', {}, value || 'Not stated')))),
+      h('section', { class: 'card profile-exclusions' },
+        h('h3', {}, 'Excluded from this profile'), list(p.exclusions),
+        href ? h('p', {}, h('a', { href, rel: 'noopener noreferrer', target: '_blank' }, 'Source documentation ↗')) : null)));
+  const disclosure = h('details', {
+    ontoggle: () => {
+      if (disclosure.open && !dialog.open) {
+        trigger.focus({ preventScroll: true });
+        dialog.showModal();
+        dialog.querySelector('.profile-dialog-body').scrollTop = 0;
+      } else if (!disclosure.open && dialog.open) {
+        dialog.close();
+      }
+    },
+  }, trigger, dialog);
   return h('div', { class: 'profile', 'data-profile': p.id },
     h('div', { class: 'profile-line' }, profileScope(p, categories), v.value ? h('span', { class: 'small' }, v.value) : null),
-    h('details', {}, h('summary', {}, 'Profile details'),
-      h('dl', { class: 'kv' }, rows.map(([k, val]) => [h('dt', {}, k), h('dd', {}, val || 'Not stated')])),
-      h('h3', {}, 'Excluded from this profile'), list(p.exclusions),
-      href ? h('p', { class: 'small' }, 'Documentation: ', h('a', { href, rel: 'noopener noreferrer', target: '_blank' }, href)) : null));
+    disclosure);
 }
 
 export function profileGroups(profiles, categories) {
