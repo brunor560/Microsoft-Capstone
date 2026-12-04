@@ -95,10 +95,18 @@ h1 { font-size: 22px; font-weight: 800; margin: 0; letter-spacing: -.01em; }
   .side-nav :is(button, a):hover { background: var(--raised-2); color: var(--text); }
   .side-nav :is(button, a):is([aria-current="true"], [aria-current="page"]) { background: var(--accent-surface); color: var(--violet); font-weight: 700; }
   .side-nav :is(button, a):is([aria-current="true"], [aria-current="page"]) .n { color: var(--violet); }
-  .side-reach { margin-top: auto; padding: 12px 4px 0 10px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--label-2); }
-  .side-reach .side-group { padding: 0; margin: 0 0 2px; }
-  .side-reach a { font-weight: 700; color: var(--label-2); text-decoration: none; }
-  .side-reach a:hover { color: var(--text); }
+  .side-reach { margin-top: auto; padding: 12px 0 0; display: flex; flex-direction: column; gap: 6px; }
+  .side-reach .side-group { margin: 0; }
+  .reach-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .reach-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; padding: 0 4px 0 10px; border-radius: 8px; }
+  .reach-list li:hover { background: var(--raised-2); }
+  .reach-list .who { font-size: 13px; font-weight: 600; color: var(--label-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .reach-list li:hover .who { color: var(--text); }
+  .reach-list .links { flex: none; display: flex; justify-content: flex-end; gap: 2px; width: 58px; }
+  .reach-list a { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; color: var(--label-3); }
+  .reach-list a:hover { background: var(--raised-3); color: var(--violet); }
+  .reach-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .reach-list svg { width: 15px; height: 15px; }
   .side-foot { margin-top: 0; padding: 12px 4px 0 10px; display: flex; align-items: center; justify-content: space-between; }
   .side-foot a { font-size: 12px; font-weight: 700; color: var(--label-2); text-decoration: none; }
   .side-foot a:hover { color: var(--text); }
