@@ -181,9 +181,6 @@ blockquote { margin: 4px 0; padding: 6px 10px; border-left: 3px solid var(--acce
 .shortlist-result summary .profile-scope,
 .shortlist-reason { margin: 5px 0 0 16px; }
 .shortlist-reason { display: block; font-weight: 500; }
-.shortlist-match { color: var(--ok); background: var(--ok-surface); }
-.shortlist-unknown { color: var(--warn); background: var(--warn-surface); }
-.shortlist-gap { color: var(--danger); background: var(--danger-surface); }
 
 /* Keep the document inside narrow viewports; the matrix has its own scrolling/cards. */
 [hidden] { display: none !important; }
