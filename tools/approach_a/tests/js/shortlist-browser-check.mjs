@@ -2,6 +2,7 @@
 // PLAYWRIGHT_MODULE=/absolute/path/to/node_modules/playwright node tools/approach_a/tests/js/shortlist-browser-check.mjs
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { demoPayload } from './shortlist-fixture.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const base = process.env.MATRIX_PREVIEW_URL || 'http://127.0.0.1:4174/feature-matrix/';
@@ -27,13 +28,22 @@ try {
   await visible(page.getByText('No reviewed assessment published yet.', { exact: true }));
   assert.equal(await page.getByRole('button', { name: 'Shortlist', exact: true }).count(), 0);
   await page.unroute(emptyRoute);
+  await page.goto(base + '?view=shortlist&required=F08&required=F12');
+  await visible(page.getByRole('status').filter({ hasText: '4 of 8 profiles on the shortlist' }));
+  assert.equal(await page.locator('.shortlist-result').count(), 4);
+  assert.equal(await page.locator('.shortlist-result summary .tone-built-in').count(), 4);
+
+  const draft = demoPayload();
+  draft.release.release_id = 'shortlist-draft';
+  await page.route('**/data/matrix.preview.json', (route) => route.fulfill({ json: draft }));
+  await page.route('**/data/matrix.demo.json', (route) => route.fulfill({ json: demoPayload() }));
   await page.goto(base + '?preview=matrix.preview.json');
   await visible(page.getByText('Draft — not accepted.', { exact: true }));
   await section('shortlist');
   await page.getByText('Required features', { exact: true }).click();
   await page.locator('input[type=checkbox][value=F01]').check();
-  await visible(page.getByRole('heading', { name: 'Needs verification', exact: true }));
-  await visible(page.locator('.shortlist-result summary').filter({ hasText: 'Account scope still needs verification' }).first());
+  await visible(page.getByRole('heading', { name: 'Built in', exact: true }));
+  assert.equal(await page.locator('.shortlist-result .badge').filter({ hasText: 'Needs verification' }).count(), 0);
 
   await page.goto(demo);
   await visible(page.getByText('Illustrative demo.', { exact: true }));
@@ -65,20 +75,20 @@ try {
   await search.fill('');
   await featurePicker.locator('input[value=F01]').check();
   await featurePicker.locator('input[value=F07]').check();
-  await visible(page.getByRole('heading', { name: 'Documented match', exact: true }));
+  await visible(page.getByRole('heading', { name: 'Built in', exact: true }));
   assert.equal(await page.locator('.shortlist-result').count(), 1);
   await tierPicker.locator('summary').click();
   await tierPicker.locator('input[value=alder-individual]').check();
-  assert.equal(await page.locator('.shortlist-result').count(), 2);
+  assert.equal(await page.locator('.shortlist-result').count(), 1);
   await tierPicker.locator('input[value=alder-individual]').uncheck();
-  await tier.uncheck(); // all recorded and unknown tiers stay visible
-  assert.equal(await page.locator('.shortlist-result').count(), 6);
-  for (const name of ['Documented match', 'Needs verification', 'Documented gap']) {
+  await tier.uncheck();
+  assert.equal(await page.locator('.shortlist-result').count(), 4);
+  for (const name of ['Built in', 'Research pending']) {
     await visible(page.getByRole('heading', { name, exact: true }));
   }
   await page.getByRole('combobox', { name: 'Sort candidates' }).selectOption('name');
   assert.deepEqual(await page.locator('.shortlist-result summary strong').allTextContents(),
-    ['Alder', 'Alder', 'Birch', 'Cedar', 'Dogwood', 'Elm']);
+    ['Alder', 'Birch', 'Cedar', 'Elm']);
   await search.fill('isolation');
   await section('compare');
   assert.equal(await page.locator('#fArea').inputValue(), 'Security and control');

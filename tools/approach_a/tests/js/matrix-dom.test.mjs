@@ -99,7 +99,7 @@ test('shortlist preserves grouped controls, documentary reasons, safe text and e
     (p, f) => '?profile=' + p + '&feature=' + f);
   assert.equal(tree.all().some((e) => ['img', 'script'].includes(e.tag)), false);
   assert.ok(tree.textContent.includes(EVIL));
-  assert.match(tree.textContent, /Documented gap/);
+  assert.match(tree.textContent, /Built in/);
   const fieldsets = tree.all().filter((e) => e.tag === 'fieldset');
   assert.equal(fieldsets.length, 2);
   const checked = tree.all().filter((e) => e.tag === 'input' && 'checked' in e.attrs);
@@ -107,6 +107,21 @@ test('shortlist preserves grouped controls, documentary reasons, safe text and e
   const links = tree.all().filter((e) => e.tag === 'a');
   assert.equal(links.length, 1);
   assert.equal(links[0].attrs.href, '?profile=p&feature=F08');
+});
+
+test('shortlist shows feature status and preserves pending account scope in the details', async () => {
+  const { shortlist } = await import('../../../../dashboard/feature-matrix/shortlist.mjs');
+  const pendingProfile = { ...profile, account_and_tier: 'Proposed: Individual; pending team confirmation' };
+  const supportedCell = { ...cell, evidence_refs: ['E01'], unsupported_scope: [], gap_reason: null, evidence_basis: 'documented_support' };
+  const data = { catalog: { features: [feature], statuses: [] }, profiles: [pendingProfile], cells: [supportedCell], evidence };
+  for (const sort of ['group', 'name']) {
+    const state = { tiers: new Set(), features: new Set(['F08']), sort };
+    const tree = shortlist(buildIndex(data), () => {}, state, () => {}, () => '?feature=F08');
+    assert.match(tree.textContent, /Account and tier scope.*pending team confirmation/);
+    assert.doesNotMatch(tree.textContent, /Needs verification/);
+    assert.match(tree.textContent, /1 of 1 profiles on the shortlist/);
+    assert.equal(tree.all().some((el) => el.tag === 'h3' && el.textContent === 'Built in'), sort === 'group');
+  }
 });
 
 test('Profiles groups by tool_key while preserving surface and category labels in collapsed disclosures', async () => {
